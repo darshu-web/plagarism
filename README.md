@@ -42,6 +42,33 @@ It is a **free** alternative for plagiarism detection, ideal if you don’t have
 3. **Review Results**: Highlighted matches will be displayed based on the level of similarity.
 4. **Generate a PDF Report**: Download a detailed report of your results.
 
+### **AI Detection Ensemble (New)**
+
+The AI detector now uses an ensemble approach:
+
+- Local NLP stylometry (always on)
+- Local open-source transformer model (always on by default): `openai-community/roberta-base-openai-detector`
+- Optional provider APIs (when keys are configured): **Sapling**, **ZeroGPT**, **Originality AI**, **GPTZero**
+
+No paid API keys are required for baseline AI detection. If API keys are not configured, the app still works with local detectors.
+
+Backend environment variables:
+
+- `AI_LOCAL_MODEL_ENABLED` (optional, default: `true`)
+- `AI_LOCAL_MODEL_ID` (optional, default: `openai-community/roberta-base-openai-detector`)
+- `AI_LOCAL_MODEL_MAX_LENGTH` (optional, default: `512`)
+- `AI_MODEL_PYTHON_BIN` (optional, default: `python`)
+- `SAPLING_API_KEY`
+- `SAPLING_API_URL` (optional, default: `https://api.sapling.ai/api/v1/aidetect`)
+- `ZEROGPT_API_KEY`
+- `ZEROGPT_API_URL` (optional, default tries ZeroGPT public API endpoints)
+- `ORIGINALITY_API_KEY`
+- `ORIGINALITY_API_URL` (optional, default: `https://api.originality.ai/api/v1/scan/ai`)
+- `GPTZERO_API_KEY`
+- `GPTZERO_API_URL` (required if GPTZero is enabled in your environment)
+
+If no provider keys are configured, the system uses only local stylometry + local transformer model and marks confidence accordingly.
+
 ### **Contributing & Feedback:**
 
 I would love for you to contribute to this project! Here’s how you can help:
